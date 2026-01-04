@@ -1,0 +1,28 @@
+# System Requirements for Billing System
+# This is a Rails application. The main dependency management is done through Gemfile.
+# However, this file lists the key system requirements.
+
+# Ruby Version
+ruby >= 3.0.0
+
+# Rails Version (managed via Gemfile)
+rails ~> 8.1.1
+
+# Database
+sqlite3 >= 2.1
+
+# Key Gems (see Gemfile for complete list):
+# - rails
+# - sqlite3
+# - puma (web server)
+# - solid_queue (background jobs)
+# - turbo-rails
+# - stimulus-rails
+
+# Installation Instructions:
+# 1. Install Ruby 3.0+ using rbenv, rvm, or system package manager
+# 2. Run: bundle install (installs all gems from Gemfile)
+# 3. Run: bin/rails db:create db:migrate db:seed
+# 4. Run: bin/rails server (starts the web server)
+# 5. Run: bin/rails solid_queue:start (starts background job processor)
+

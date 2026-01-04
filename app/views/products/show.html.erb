@@ -1,0 +1,18 @@
+<div class="container">
+  <h1>Product Details</h1>
+
+  <div class="card">
+    <p><strong>Name:</strong> <%= @product.name %></p>
+    <p><strong>Product Code:</strong> <%= @product.product_code %></p>
+    <p><strong>Available Stock:</strong> <%= @product.available_stock %></p>
+    <p><strong>Unit Price:</strong> <%= number_with_precision(@product.unit_price, precision: 2) %></p>
+    <p><strong>Tax Percentage:</strong> <%= number_with_precision(@product.tax_percentage, precision: 2) %>%</p>
+  </div>
+
+  <div class="actions">
+    <%= link_to "Edit", edit_product_path(@product), class: "btn btn-primary" %>
+    <%= link_to "Back to Products", products_path, class: "btn btn-secondary" %>
+    <%= link_to "Back to Billing", root_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+

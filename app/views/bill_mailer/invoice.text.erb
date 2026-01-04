@@ -1,0 +1,41 @@
+Invoice for Your Purchase
+
+Dear Customer,
+
+Thank you for your purchase. Below are the details of your invoice:
+
+Bill Details
+Bill ID: <%= @bill.id %>
+Date: <%= @bill.created_at.strftime("%Y-%m-%d %H:%M") %>
+
+Items Purchased:
+<% @bill.bill_items.each do |item| %>
+  Product ID: <%= item.product.product_code %>
+  Product Name: <%= item.product.name %>
+  Unit Price: <%= number_with_precision(item.unit_price, precision: 2) %>
+  Quantity: <%= item.quantity %>
+  Tax %: <%= number_with_precision(item.product.tax_percentage, precision: 2) %>%
+  Tax Amount: <%= number_with_precision(item.tax_amount, precision: 2) %>
+  Total Price: <%= number_with_precision(item.total_price, precision: 2) %>
+  ---
+<% end %>
+
+Summary:
+Total price without tax: <%= number_with_precision(@bill.total_without_tax, precision: 2) %>
+Total tax payable: <%= number_with_precision(@bill.total_tax, precision: 2) %>
+Net price of the purchased items: <%= number_with_precision(@bill.total_amount, precision: 2) %>
+Rounded down value: <%= number_with_precision(@bill.rounded_net_price, precision: 2) %>
+Amount paid: <%= number_with_precision(@bill.paid_amount, precision: 2) %>
+Balance payable to you: <%= number_with_precision(@bill.balance_amount, precision: 2) %>
+
+<% if @bill.denominations.any? %>
+Balance Denomination:
+<% @bill.denominations.order(value: :desc).each do |denom| %>
+  <% if denom.count > 0 %>
+    <%= denom.value %>: <%= denom.count %>
+  <% end %>
+<% end %>
+<% end %>
+
+Thank you for your business!
+

@@ -1,0 +1,82 @@
+<div class="container">
+  <div class="page-label">Page 2</div>
+  <h1 style="text-align: center;">Billing Page</h1>
+
+  <div class="card">
+    <label>Customer Email</label>
+    <span>Email Collected in the previous page</span>
+  </div>
+
+  <div>
+    <h3>Bill section</h3>
+    <table>
+    <thead>
+      <tr>
+        <th>Product ID</th>
+        <th>Unit Price</th>
+        <th>Quantity</th>
+        <th>Purchase Price</th>
+        <th>Tax % for item</th>
+        <th>Tax payable for item</th>
+        <th>Total price of the item</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @bill.bill_items.each do |item| %>
+        <tr>
+          <td><%= item.product.product_code %></td>
+          <td><%= number_with_precision(item.unit_price, precision: 2) %></td>
+          <td><%= item.quantity %></td>
+          <td><%= number_with_precision(item.unit_price * item.quantity, precision: 2) %></td>
+          <td><%= number_with_precision(item.product.tax_percentage, precision: 2) %>%</td>
+          <td><%= number_with_precision(item.tax_amount, precision: 2) %></td>
+          <td><%= number_with_precision(item.total_price, precision: 2) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+  <div class="summary-box">
+    <div class="summary-item">
+      <span><strong>Total price without tax:</strong></span>
+      <span><%= number_with_precision(@bill.total_without_tax, precision: 2) %></span>
+    </div>
+    <div class="summary-item">
+      <span><strong>Total tax payable:</strong></span>
+      <span><%= number_with_precision(@bill.total_tax, precision: 2) %></span>
+    </div>
+    <div class="summary-item">
+      <span><strong>Net price of the purchased item:</strong></span>
+      <span><%= number_with_precision(@bill.total_amount, precision: 2) %></span>
+    </div>
+    <div class="summary-item">
+      <span><strong>Rounded down value of the purchased items net price:</strong></span>
+      <span><%= number_with_precision(@bill.rounded_net_price, precision: 2) %></span>
+    </div>
+    <div class="summary-item">
+      <span><strong>Balance payable to the customer:</strong></span>
+      <span><%= number_with_precision(@bill.balance_amount, precision: 2) %></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Balance Denomination:</h3>
+    <% if @bill.denominations.any? { |d| d.count > 0 } %>
+      <% @bill.denominations.order(value: :desc).each do |denom| %>
+        <% if denom.count > 0 %>
+          <p><strong><%= denom.value %>:</strong> <%= denom.count %></p>
+        <% end %>
+      <% end %>
+    <% else %>
+      <p>No balance to return.</p>
+    <% end %>
+  </div>
+
+  <div class="actions">
+    <%= link_to "New Bill", new_bill_path, class: "btn btn-success" %>
+    <%= link_to "View Customer Purchases", customer_path(ERB::Util.url_encode(@bill.customer.email)), class: "btn btn-secondary" %>
+    <%= link_to "Manage Products", products_path, class: "btn btn-primary" %>
+  </div>
+</div>
+

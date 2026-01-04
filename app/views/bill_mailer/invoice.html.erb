@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1>Invoice for Your Purchase</h1>
+    
+    <p>Dear Customer,</p>
+    
+    <p>Thank you for your purchase. Below are the details of your invoice:</p>
+    
+    <h2>Bill Details</h2>
+    <p><strong>Bill ID:</strong> <%= @bill.id %></p>
+    <p><strong>Date:</strong> <%= @bill.created_at.strftime("%Y-%m-%d %H:%M") %></p>
+    
+    <h3>Items Purchased:</h3>
+    <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Product Name</th>
+          <th>Unit Price</th>
+          <th>Quantity</th>
+          <th>Tax %</th>
+          <th>Tax Amount</th>
+          <th>Total Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @bill.bill_items.each do |item| %>
+          <tr>
+            <td><%= item.product.product_code %></td>
+            <td><%= item.product.name %></td>
+            <td><%= number_with_precision(item.unit_price, precision: 2) %></td>
+            <td><%= item.quantity %></td>
+            <td><%= number_with_precision(item.product.tax_percentage, precision: 2) %>%</td>
+            <td><%= number_with_precision(item.tax_amount, precision: 2) %></td>
+            <td><%= number_with_precision(item.total_price, precision: 2) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    
+    <h3>Summary:</h3>
+    <p><strong>Total price without tax:</strong> <%= number_with_precision(@bill.total_without_tax, precision: 2) %></p>
+    <p><strong>Total tax payable:</strong> <%= number_with_precision(@bill.total_tax, precision: 2) %></p>
+    <p><strong>Net price of the purchased items:</strong> <%= number_with_precision(@bill.total_amount, precision: 2) %></p>
+    <p><strong>Rounded down value:</strong> <%= number_with_precision(@bill.rounded_net_price, precision: 2) %></p>
+    <p><strong>Amount paid:</strong> <%= number_with_precision(@bill.paid_amount, precision: 2) %></p>
+    <p><strong>Balance payable to you:</strong> <%= number_with_precision(@bill.balance_amount, precision: 2) %></p>
+    
+    <% if @bill.denominations.any? %>
+      <h3>Balance Denomination:</h3>
+      <ul>
+        <% @bill.denominations.order(value: :desc).each do |denom| %>
+          <% if denom.count > 0 %>
+            <li><%= denom.value %>: <%= denom.count %></li>
+          <% end %>
+        <% end %>
+      </ul>
+    <% end %>
+    
+    <p>Thank you for your business!</p>
+  </body>
+</html>
+

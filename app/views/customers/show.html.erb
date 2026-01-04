@@ -1,0 +1,44 @@
+<div class="container">
+  <h1>Customer Purchases</h1>
+
+  <div class="card">
+    <p><strong>Customer Email:</strong> <%= @customer.email %></p>
+  </div>
+
+  <h2>Previous Purchases</h2>
+
+  <% if @bills.any? %>
+    <table>
+    <thead>
+      <tr>
+        <th>Bill ID</th>
+        <th>Date</th>
+        <th>Total Amount</th>
+        <th>Paid Amount</th>
+        <th>Balance</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @bills.each do |bill| %>
+        <tr>
+          <td><%= bill.id %></td>
+          <td><%= bill.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+          <td><%= number_with_precision(bill.total_amount, precision: 2) %></td>
+          <td><%= number_with_precision(bill.paid_amount, precision: 2) %></td>
+          <td><%= number_with_precision(bill.balance_amount, precision: 2) %></td>
+          <td><%= link_to "View Details", bill_path(bill), class: "btn btn-primary", style: "padding: 5px 10px; font-size: 12px;" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No purchases found for this customer.</p>
+<% end %>
+
+  <div class="actions">
+    <%= link_to "New Bill", new_bill_path, class: "btn btn-success" %>
+    <%= link_to "Back to Billing", root_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+
